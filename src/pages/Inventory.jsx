@@ -47,7 +47,7 @@ function Inventory() {
 
     return (
         <Layout>
-            <h1 className="text-3xl font-bold mb-6 p-6 text-white">Inventory 📦</h1>
+            <h1 className="text-3xl font-bold mb-6 p-6 text-orange-200">Inventory 📦</h1>
 
             {/* Form */}
             <div className="bg-white p-4 rounded-2xl shadow-md mb-6 ml-2 mr-2">

@@ -122,7 +122,7 @@ function StaffManagement() {
 
     return (
         <Layout>
-            <h1 className="text-3xl font-bold mb-6 p-6 text-white">Staff Management 👥</h1>
+            <h1 className="text-3xl font-bold mb-6 p-6 text-fuchsia-500">Staff Management 👥</h1>
 
             <button
                 onClick={handleAdd}

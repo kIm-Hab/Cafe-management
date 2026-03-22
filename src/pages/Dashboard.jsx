@@ -259,7 +259,7 @@ function Dashboard() {
     };
     return (
         <Layout>
-            <h1 className="text-3xl font-bold mb-6 p-6 text-white">Dashboard 📊</h1>
+            <h1 className="text-3xl font-bold mb-6 p-6 text-emerald-400">Dashboard 📊</h1>
 
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6 p-6">
