@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { logout } from "../services/auth";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import Login_bg from "../assets/Login_bg.gif";
+import { BarChart3, Box, Home, LogOutIcon, Menu, Users2, X } from "lucide-react";
 
 function Layout({ children }) {
     const navigate = useNavigate();
@@ -14,61 +16,80 @@ function Layout({ children }) {
     };
 
     return (
-        <div className="flex min-h-screen bg-gray-800">
+        <div className="flex min-h-screen bg-gray-800" style={{
+            backgroundImage: `url(${Login_bg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+        }}>
 
             {/* Sidebar */}
             <div
-                className={`fixed top-0 left-0 h-full w-64 bg-gray-900 text-white p-5 z-50 transform transition-transform duration-300
-        ${open ? "translate-x-0" : "-translate-x-full"}`}
+                className={`fixed top-0 left-0 h-full bg-gray-900 text-white p-5 z-50 transition-all duration-300
+    ${open ? "w-64" : "w-20"}`}
             >
                 {/* Header */}
                 <div className="flex justify-between items-center mb-6">
-                    <h2 className="text-2xl font-bold text-white"> Menu</h2>
-                    <button onClick={() => setOpen(false)}>✖</button>
+                    {open && <h2 className="text-2xl font-bold">Menu</h2>}
+                    <button onClick={() => setOpen(!open)} className="text-xl">
+                        {open ? <X/> : <Menu/>}
+                    </button>
                 </div>
 
                 {/* Menu */}
-                <ul className="space-y-4">
-                    <li>
-                        <Link to="/home" onClick={() => setOpen(false)} className="hover:text-gray-300">🏠 Home</Link>
+                <ul className="space-y-6">
+
+                    <li className="flex items-center gap-3">
+                        <Link to="/home" className="flex items-center gap-3 hover:text-amber-400">
+                            <span><Home/></span>
+                            {open && <span>Home</span>}
+                        </Link>
                     </li>
-                    <li>
-                        <Link to="/dashboard" onClick={() => setOpen(false)} className="hover:text-gray-300">📊 Dashboard</Link>
+
+                    <li className="flex items-center gap-3">
+                        <Link to="/dashboard" className="flex items-center gap-3 hover:text-amber-400">
+                            <span><BarChart3/></span>
+                            {open && <span>Dashboard</span>}
+                        </Link>
                     </li>
-                    <li>
-                        <Link to="/inventory" onClick={() => setOpen(false)} className="hover:text-gray-300">📦 Inventory</Link>
+
+                    <li className="flex items-center gap-3">
+                        <Link to="/inventory" className="flex items-center gap-3 hover:text-amber-400">
+                            <span><Box/></span>
+                            {open && <span>Inventory</span>}
+                        </Link>
                     </li>
-                    <li>
-                        <Link to="/staff" onClick={() => setOpen(false)} className="hover:text-gray-300">👥 Staff</Link>
+
+                    <li className="flex items-center gap-3">
+                        <Link to="/staff" className="flex items-center gap-3 hover:text-amber-400">
+                            <span><Users2/></span>
+                            {open && <span>Staff</span>}
+                        </Link>
                     </li>
-                    <li>
-                        <button onClick={handleLogout} className="hover:text-gray-300">🚪 Logout</button>
+
+                    <li className="flex items-center gap-3">
+                        <button
+                            onClick={handleLogout}
+                            className="flex items-center gap-3 hover:text-red-400"
+                        >
+                            <span><LogOutIcon/></span>
+                            {open && <span>Logout</span>}
+                        </button>
                     </li>
+
                 </ul>
             </div>
 
             {/* Overlay */}
-            {open && (
-                <div
-                    className="fixed inset-0 bg-black/40 z-40"
-                    onClick={() => setOpen(false)}
-                />
-            )}
+
 
             {/* Main Content */}
-            <div className="flex-1 flex flex-col">
+            <div className={`flex-1 flex flex-col transition-all duration-300 ${open ? "ml-64" : "ml-20"}`}>
 
                 {/* Top Bar */}
-                <div className="bg-amber-900 shadow p-4 flex items-center justify-between sticky top-0 z-30">
+                <div className="backdrop-blur-sm bg-black/60 shadow p-4 flex items-center justify-between sticky top-0 z-30">
 
                     {/* Left side */}
                     <div className="flex items-center text-white">
-                        <button
-                            onClick={() => setOpen(true)}
-                            className="text-2xl mr-4"
-                        >
-                            ☰
-                        </button>
                         <h1 className="text-xl font-bold text-white">☕ Café Management System</h1>
                     </div>
 
@@ -78,7 +99,7 @@ function Layout({ children }) {
                         <Link to="/about" className="hover:text-amber-500 text-white">About</Link>
                         <Link to="/contact" className="hover:text-amber-500 text-white">Contact</Link>
                         <div className="relative">
-  </div>
+                        </div>
                     </div>
 
                 </div>
@@ -86,12 +107,12 @@ function Layout({ children }) {
                 <div className="flex-1 p-4 overflow-auto">
                     {children}
                 </div>
-                
+
                 <button
                     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                     className="fixed bottom-6 right-6 bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-full shadow-lg z-50"
                 >
-                ^
+                    ^
                 </button>
             </div>
         </div>

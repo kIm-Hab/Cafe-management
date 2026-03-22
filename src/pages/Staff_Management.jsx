@@ -152,7 +152,7 @@ function StaffManagement() {
                         {staff.map((emp) => (
                             <tr
                                 key={emp.id}
-                                onClick={() => setSelectedEmployee(emp)}
+                                
                                 className={`${getRowColor(emp.attendance)} border-b hover:bg-gray-200 cursor-pointer`}
                             >
                                 <td className="p-2">
@@ -167,6 +167,8 @@ function StaffManagement() {
                                 <td className="p-2">{emp.attendance.monthly.present}/{emp.attendance.monthly.absent}</td>
                                 <td className="p-2">{emp.attendance.totalAbsent}</td>
                                 <td className="p-2 space-x-2">
+                                    <button onClick={() => setSelectedEmployee(emp)} className="bg-blue-400 px-2 py-1 rounded">Info</button>
+                                    
                                     <button onClick={() => handleEdit(emp)} className="bg-yellow-400 px-2 py-1 rounded">Edit</button>
                                     <button onClick={() => handleDelete(emp.id)} className="bg-red-500 text-white px-2 py-1 rounded">Delete</button>
                                 </td>
