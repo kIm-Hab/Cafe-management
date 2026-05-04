@@ -67,14 +67,19 @@ function Layout({ children }) {
                     </li>
 
                     <li className="flex items-center gap-3">
-                        <button
-                            onClick={handleLogout}
-                            className="flex items-center gap-3 hover:text-red-400"
-                        >
-                            <span><LogOutIcon/></span>
-                            {open && <span>Logout</span>}
-                        </button>
-                    </li>
+    <button
+        onClick={() => {
+            const confirmLogout = window.confirm("Are you sure you want to logout?");
+            if (confirmLogout) {
+                handleLogout();
+            }
+        }}
+        className="flex items-center gap-3 hover:text-red-400"
+    >
+        <span><LogOutIcon/></span>
+        {open && <span>Logout</span>}
+    </button>
+</li>
 
                 </ul>
             </div>

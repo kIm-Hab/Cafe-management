@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Layout from "../components/Layout";
+import { X } from "lucide-react";
 
 function StaffManagement() {
     const [staff, setStaff] = useState([
@@ -182,7 +183,7 @@ function StaffManagement() {
             {modalOpen && (
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
                     <div className="bg-white w-11/12 max-w-md p-6 rounded-2xl shadow-lg relative overflow-y-auto max-h-[90vh]">
-                        <button onClick={() => setModalOpen(false)} className="absolute top-3 right-3 text-gray-500">✖</button>
+                        <button onClick={() => setModalOpen(false)} className="absolute top-3 right-3 text-gray-500"><X/></button>
 
                         <h2 className="text-2xl font-bold mb-4">{editing ? "Edit Staff" : "Add Staff"}</h2>
 
@@ -234,7 +235,7 @@ function StaffManagement() {
                             onClick={() => setSelectedEmployee(null)}
                             className="absolute top-3 right-3 text-gray-500"
                         >
-                            ✖
+                            <X/>
                         </button>
 
                         {/* Profile */}
