@@ -47,17 +47,17 @@ function Home() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                         <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl text-center shadow-lg">
                             <h2 className="text-xl font-semibold">💰 Today Revenue</h2>
-                            <p className="text-3xl mt-2 font-bold">$120</p>
+                            <p className="text-3xl mt-2 font-bold">$8.50</p>
                         </div>
 
                         <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl text-center shadow-lg">
                             <h2 className="text-xl font-semibold">👥 Customers</h2>
-                            <p className="text-3xl mt-2 font-bold">45</p>
+                            <p className="text-3xl mt-2 font-bold">2</p>
                         </div>
 
                         <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl text-center shadow-lg">
                             <h2 className="text-xl font-semibold">🧾 Orders</h2>
-                            <p className="text-3xl mt-2 font-bold">60</p>
+                            <p className="text-3xl mt-2 font-bold">2</p>
                         </div>
                     </div>
 

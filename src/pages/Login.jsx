@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../services/auth";
+import axios from "axios";
 import Login_bg from "../assets/Login_bg.gif";
 
 function Login() {
@@ -10,12 +10,49 @@ function Login() {
     const [name, setName] = useState("");
     const navigate = useNavigate();
 
-    const handleSubmit = () => {
-        if (email && password) {
-            login(); // later connect backend
-            navigate("/home");
-        }
+    const handleSubmit = async () => {
+    const payload = {
+        email,
+        password
     };
+
+    console.log("SENDING:", payload);
+
+    try {
+        const res = await axios.post(
+            "http://localhost/cafe-api/auth/login.php",
+            payload,
+            {
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        console.log("RESPONSE:", res.data);
+
+        // ✅ SUCCESS LOGIN
+        if (res.data.success) {
+
+            // store user in localStorage
+            localStorage.setItem("user", JSON.stringify(res.data.user));
+
+            console.log("STORED USER:", localStorage.getItem("user"));
+
+            // go to home page
+            navigate("/home");
+
+        } 
+        // ❌ FAILED LOGIN
+        else {
+            alert(res.data.message || "Login failed");
+        }
+
+    } catch (err) {
+        console.log("ERROR:", err);
+        alert("Server error");
+    }
+};
 
     return (
         <div
@@ -28,28 +65,21 @@ function Login() {
         >
             <div className="flex rounded-2xl overflow-hidden shadow-lg">
 
-                {/* LEFT SIDE (CLEANER) */}
+                {/* LEFT SIDE */}
                 <div className="w-80 p-8 bg-black/70 backdrop-blur-md text-white flex flex-col justify-center">
                     <h1 className="text-3xl font-bold mb-4">☕ Café System</h1>
                     <p className="text-gray-300 text-sm">
-                        Manage your café operations efficiently — track sales, staff, and inventory all in one place.
+                        Manage your café operations efficiently.
                     </p>
-
-                    <div className="mt-6 text-sm text-gray-400">
-                        <p>✔ Easy management</p>
-                        <p>✔ Real-time reports</p>
-                        <p>✔ Staff monitoring</p>
-                    </div>
                 </div>
 
-                {/* RIGHT SIDE (FORM) */}
+                {/* RIGHT SIDE */}
                 <div className="w-80 p-8 bg-white/70 backdrop-blur-md">
 
                     <h2 className="text-2xl font-bold mb-6 text-center">
                         {isLogin ? "Login" : "Register"}
                     </h2>
 
-                    {/* Register extra field */}
                     {!isLogin && (
                         <input
                             type="text"
@@ -80,7 +110,6 @@ function Login() {
                         {isLogin ? "Login" : "Register"}
                     </button>
 
-                    {/* Switch button */}
                     <p className="text-center text-sm mt-4">
                         {isLogin ? "Don't have an account?" : "Already have an account?"}
                         <button

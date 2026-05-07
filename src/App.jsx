@@ -7,6 +7,8 @@ import Inventory from "./pages/Inventory";
 import StaffManagement from "./pages/Staff_Management";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import AdminRoute from "./components/AdminRoute";
+import Users from "./pages/users";
 
 function App() {
   return (
@@ -20,6 +22,15 @@ function App() {
           <Login />
         } />
 
+        <Route
+    path="/users"
+    element={
+        <AdminRoute>
+            <Users />
+        </AdminRoute>
+    }
+/>
+
         <Route path="/home" element={
           <ProtectedRoute>
             <Home />
@@ -30,6 +41,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/users"
+          element={
+            <ProtectedRoute>
+              <Users />
             </ProtectedRoute>
           }
         />

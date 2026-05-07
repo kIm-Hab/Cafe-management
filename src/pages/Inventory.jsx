@@ -1,151 +1,227 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 
 function Inventory() {
-    const [products, setProducts] = useState([
-        { id: 1, name: "Coffee", qty: 20 },
-        { id: 2, name: "Milk", qty: 5 },
-        { id: 3, name: "Sugar", qty: 2 },
-    ]);
+    const [items, setItems] = useState([]);
+    const [products, setProducts] = useState([]);
 
     const [form, setForm] = useState({
-        id: "",
-        name: "",
-        qty: "",
+        Product_ID: "",
+        Quantity: "",
+        Supplier_ID: "",
+        reorder_level: ""
     });
 
     const [editing, setEditing] = useState(false);
+    const [selectedId, setSelectedId] = useState(null);
 
-    const LOW_STOCK = 5;
+    // 🔄 LOAD INVENTORY
+    const fetchInventory = () => {
+        fetch("http://localhost/cafe-api/inventory/inven_get.php")
+            .then(res => res.json())
+            .then(res => {
+                if (res.success) setItems(res.data);
+            });
+    };
 
-    // Add or Update
+    // 🔄 LOAD PRODUCTS
+    const fetchProducts = () => {
+        fetch("http://localhost/cafe-api/products/get.php")
+            .then(res => res.json())
+            .then(res => {
+                if (res.success) setProducts(res.data);
+            });
+    };
+
+    useEffect(() => {
+        fetchInventory();
+        fetchProducts();
+    }, []);
+
+    // ➕ / ✏️ ADD OR UPDATE
     const handleSubmit = () => {
-        if (!form.id || !form.name || !form.qty) return;
+        if (!form.Product_ID || !form.Quantity) return;
 
-        if (editing) {
-            setProducts(products.map(p =>
-                p.id === form.id ? form : p
-            ));
+        const url = editing
+            ? "http://localhost/cafe-api/inventory/inven_update.php"
+            : "http://localhost/cafe-api/inventory/inven_create.php";
+
+        const payload = editing
+            ? { ...form, Inventory_id: selectedId }
+            : form;
+
+        fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(() => {
+            fetchInventory();
+            setForm({
+                Product_ID: "",
+                Quantity: "",
+                Supplier_ID: "",
+                reorder_level: ""
+            });
             setEditing(false);
-        } else {
-            setProducts([...products, form]);
-        }
-
-        setForm({ id: "", name: "", qty: "" });
+            setSelectedId(null);
+        });
     };
 
-    // Edit
-    const handleEdit = (product) => {
-        setForm(product);
-        setEditing(true);
-    };
-
-    // Delete
+    // ❌ DELETE
     const handleDelete = (id) => {
-        setProducts(products.filter(p => p.id !== id));
+        fetch("http://localhost/cafe-api/inventory/inven_delete.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ Inventory_id: id })
+        })
+        .then(() => fetchInventory());
+    };
+
+    // ✏️ CLICK ROW TO EDIT
+    const handleRowClick = (item) => {
+        setForm({
+            Product_ID: item.Product_ID,
+            Quantity: item.Quantity,
+            Supplier_ID: item.Supplier_ID,
+            reorder_level: item.reorder_level
+        });
+
+        setSelectedId(item.Inventory_id);
+        setEditing(true);
     };
 
     return (
         <Layout>
-            <h1 className="text-3xl font-bold mb-6 p-6 text-orange-200">Inventory 📦</h1>
 
-            {/* Form */}
-            <div className="bg-white p-4 rounded-2xl shadow-md mb-6 ml-2 mr-2">
+            <h1 className="text-3xl font-bold mb-6 p-6 text-orange-200">
+                Inventory 📦
+            </h1>
+
+            {/* FORM */}
+            <div className="bg-white p-4 rounded-2xl shadow mb-6">
+
                 <h2 className="text-xl mb-4">
-                    {editing ? "Edit Product" : "Add Product"}
+                    {editing ? "Update Inventory" : "Add Inventory"}
                 </h2>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <input
-                        type="number"
-                        placeholder="Product ID"
-                        className="p-2 border rounded"
-                        value={form.id}
-                        onChange={(e) => setForm({ ...form, id: Number(e.target.value) })}
-                    />
+                <div className="grid grid-cols-4 gap-4">
 
-                    <input
-                        type="text"
-                        placeholder="Product Name"
+                    {/* PRODUCT DROPDOWN */}
+                    <select
+                        value={form.Product_ID}
+                        onChange={(e) =>
+                            setForm({ ...form, Product_ID: e.target.value })
+                        }
                         className="p-2 border rounded"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    />
+                    >
+                        <option value="">Select Product</option>
+                        {products.map(p => (
+                            <option key={p.Product_ID} value={p.Product_ID}>
+                                {p.Product_Name}
+                            </option>
+                        ))}
+                    </select>
 
                     <input
                         type="number"
                         placeholder="Quantity"
+                        value={form.Quantity}
+                        onChange={(e) =>
+                            setForm({ ...form, Quantity: e.target.value })
+                        }
                         className="p-2 border rounded"
-                        value={form.qty}
-                        onChange={(e) => setForm({ ...form, qty: Number(e.target.value) })}
                     />
+
+                    <input
+                        type="number"
+                        placeholder="Supplier ID"
+                        value={form.Supplier_ID}
+                        onChange={(e) =>
+                            setForm({ ...form, Supplier_ID: e.target.value })
+                        }
+                        className="p-2 border rounded"
+                    />
+
+                    <input
+                        type="number"
+                        placeholder="Reorder Level"
+                        value={form.reorder_level}
+                        onChange={(e) =>
+                            setForm({ ...form, reorder_level: e.target.value })
+                        }
+                        className="p-2 border rounded"
+                    />
+
                 </div>
 
                 <button
                     onClick={handleSubmit}
-                    className="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg"
+                    className={`mt-4 px-4 py-2 rounded text-white ${
+                        editing ? "bg-yellow-500" : "bg-blue-600"
+                    }`}
                 >
                     {editing ? "Update" : "Add"}
                 </button>
+
             </div>
 
-            {/* Table */}
-            <div className="bg-white p-4 rounded-2xl shadow-md ml-2 mr-2">
+            {/* TABLE */}
+            <div className="bg-white p-4 rounded-2xl shadow">
+
                 <table className="w-full text-left">
+
                     <thead>
-                        <tr className="border-b">
-                            <th className="p-2">ID</th>
-                            <th className="p-2">Name</th>
-                            <th className="p-2">Quantity</th>
-                            <th className="p-2">Status</th>
-                            <th className="p-2">Actions</th>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Supplier</th>
+                            <th>Updated</th>
+                            <th>Reorder</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        {products.map((p) => (
-                            <tr key={p.id} className="border-b hover:bg-gray-50">
-                                <td className="p-2">{p.id}</td>
-                                <td className="p-2">{p.name}</td>
+                        {items.map(i => (
+                            <tr
+                                key={i.Inventory_id}
+                                onClick={() => handleRowClick(i)}
+                                className="cursor-pointer hover:bg-gray-100"
+                            >
+                                <td className=" p-3">{i.Inventory_id}</td>
+                                <td className=" p-3">{i.Product_Name}</td>
+                                <td className=" p-3">{i.Quantity}</td>
+                                <td className=" p-3">{i.Supplier_ID}</td>
+                                <td className=" p-3">{i.last_Updated}</td>
+                                <td className=" p-3">{i.reorder_level}</td>
 
-                                <td className="p-2">
-                                    {p.qty}
-                                </td>
-
-                                {/* Low stock warning */}
-                                <td className="p-2">
-                                    {p.qty <= LOW_STOCK ? (
-                                        <span className="text-red-500 font-semibold">
-                                            Low Stock ⚠️
-                                        </span>
-                                    ) : (
-                                        <span className="text-green-600">
-                                            OK
-                                        </span>
-                                    )}
-                                </td>
-
-                                {/* Actions */}
-                                <td className="p-2 space-x-2">
+                                <td>
                                     <button
-                                        onClick={() => handleEdit(p)}
-                                        className="bg-yellow-400 px-2 py-1 rounded"
-                                    >
-                                        Edit
-                                    </button>
-
-                                    <button
-                                        onClick={() => handleDelete(p.id)}
+                                        onClick={(e) => {
+                                            e.stopPropagation(); // 🔥 prevent row click
+                                            handleDelete(i.Inventory_id);
+                                        }}
                                         className="bg-red-500 text-white px-2 py-1 rounded"
                                     >
                                         Delete
                                     </button>
                                 </td>
+
                             </tr>
                         ))}
                     </tbody>
+
                 </table>
+
             </div>
+
         </Layout>
     );
 }

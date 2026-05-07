@@ -1,11 +1,16 @@
-export const isAuthenticated = () => {
-  return localStorage.getItem("auth") === "true";
+export const getUser = () => {
+    return JSON.parse(localStorage.getItem("user"));
 };
 
-export const login = () => {
-  localStorage.setItem("auth", "true");
+export const isAuthenticated = () => {
+    return !!localStorage.getItem("user");
+};
+
+export const isAdmin = () => {
+    const user = getUser();
+    return user && user.role === "admin";
 };
 
 export const logout = () => {
-  localStorage.removeItem("auth");
+    localStorage.removeItem("user");
 };
