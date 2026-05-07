@@ -110,16 +110,6 @@ function Login() {
                         {isLogin ? "Login" : "Register"}
                     </button>
 
-                    <p className="text-center text-sm mt-4">
-                        {isLogin ? "Don't have an account?" : "Already have an account?"}
-                        <button
-                            onClick={() => setIsLogin(!isLogin)}
-                            className="ml-2 text-blue-600 hover:underline"
-                        >
-                            {isLogin ? "Register" : "Login"}
-                        </button>
-                    </p>
-
                 </div>
             </div>
         </div>
